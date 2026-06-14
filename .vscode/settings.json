@@ -1,0 +1,19 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+
+    // Manim Sideview live preview.
+    //  - No defaultManimPath: Sideview doesn't expand ${workspaceFolder}; it
+    //    auto-detects manim from the selected .venv interpreter (status bar).
+    //  - No commandLineArgs quality flag: Sideview predicts the output path at
+    //    manim's DEFAULT quality (1080p60) and only reads a manim.cfg that
+    //    sits NEXT TO the scene file (never the repo-root one). Passing -ql
+    //    rendered 480p15 while it looked in 1080p60 -> "video not found".
+    //    Leaving it default keeps render and predicted path in sync.
+    //    For fast iteration use the notebook (%%manim -ql) or the CLI.
+    "manim-sideview.runOnSave": true,
+    "manim-sideview.previewAutoPlay": true,
+    "manim-sideview.previewLooping": true,
+    "jupyter.kernels.excludePythonEnvironments": [
+        "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+    ]
+}
